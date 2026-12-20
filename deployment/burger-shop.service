@@ -1,0 +1,16 @@
+[Unit]
+Description=Bun and Beyond Flask application (Gunicorn)
+After=network.target mysql.service
+Requires=mysql.service
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/burger-shop/backend
+EnvironmentFile=/etc/burger-shop/burger-shop.env
+ExecStart=/opt/burger-shop/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
